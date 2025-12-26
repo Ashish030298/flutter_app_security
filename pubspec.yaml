@@ -1,0 +1,48 @@
+name: flutter_app_security
+description: A comprehensive Flutter security module providing multiple layers of protection against common mobile app attacks including root/jailbreak detection, emulator detection, tampering detection, SSL pinning, and screenshot prevention.
+version: 1.0.0
+homepage: https://github.com/example/flutter_app_security
+repository: https://github.com/example/flutter_app_security
+issue_tracker: https://github.com/example/flutter_app_security/issues
+
+environment:
+  sdk: ^3.0.0
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  device_info_plus: ^10.0.0
+  flutter_secure_storage: ^9.0.0
+  crypto: ^3.0.0
+  web: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.flutter_app_security
+        pluginClass: FlutterAppSecurityPlugin
+      ios:
+        pluginClass: FlutterAppSecurityPlugin
+      macos:
+        pluginClass: FlutterAppSecurityPlugin
+      windows:
+        pluginClass: FlutterAppSecurityPluginCApi
+      web:
+        pluginClass: FlutterAppSecurityWeb
+        fileName: flutter_app_security_web.dart
+
+topics:
+  - security
+  - root-detection
+  - jailbreak-detection
+  - ssl-pinning
+  - app-protection

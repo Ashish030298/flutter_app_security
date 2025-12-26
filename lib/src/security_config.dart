@@ -130,7 +130,8 @@ class SecurityConfig {
       checkTampering: checkTampering ?? this.checkTampering,
       enableSslPinning: enableSslPinning ?? this.enableSslPinning,
       preventScreenshot: preventScreenshot ?? this.preventScreenshot,
-      preventScreenRecording: preventScreenRecording ?? this.preventScreenRecording,
+      preventScreenRecording:
+          preventScreenRecording ?? this.preventScreenRecording,
       threatAction: threatAction ?? this.threatAction,
       onThreatDetected: onThreatDetected ?? this.onThreatDetected,
       certificatePins: certificatePins ?? this.certificatePins,

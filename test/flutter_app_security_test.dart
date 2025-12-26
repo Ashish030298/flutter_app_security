@@ -42,7 +42,8 @@ void main() {
     });
 
     test('fail result has passed = false', () {
-      final result = CheckResult.fail('Test failure', indicators: ['indicator1']);
+      final result =
+          CheckResult.fail('Test failure', indicators: ['indicator1']);
       expect(result.passed, isFalse);
       expect(result.reason, equals('Test failure'));
       expect(result.indicators, contains('indicator1'));

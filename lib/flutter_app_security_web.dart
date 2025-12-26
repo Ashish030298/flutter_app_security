@@ -6,7 +6,8 @@ import 'package:web/web.dart' as web;
 class FlutterAppSecurityWeb {
   static void registerWith(Registrar registrar) {
     // Web platform is registered but security checks return safe defaults
-    debugPrint('[FlutterAppSecurityWeb] Registered - web security checks are limited');
+    debugPrint(
+        '[FlutterAppSecurityWeb] Registered - web security checks are limited');
   }
 
   /// Check if running in a development environment

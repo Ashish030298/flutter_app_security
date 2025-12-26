@@ -12,7 +12,8 @@ class ScreenSecurity {
 
   ScreenSecurity._();
 
-  static const MethodChannel _channel = MethodChannel('flutter_app_security/screen');
+  static const MethodChannel _channel =
+      MethodChannel('flutter_app_security/screen');
 
   bool _isEnabled = false;
   bool _preventScreenshot = false;
@@ -23,10 +24,10 @@ class ScreenSecurity {
 
   /// Current protection status
   Map<String, bool> get status => {
-    'isEnabled': _isEnabled,
-    'preventScreenshot': _preventScreenshot,
-    'preventRecording': _preventRecording,
-  };
+        'isEnabled': _isEnabled,
+        'preventScreenshot': _preventScreenshot,
+        'preventRecording': _preventRecording,
+      };
 
   /// Enable screen protection
   ///
@@ -91,7 +92,8 @@ class ScreenSecurity {
 
     try {
       if (PlatformHelper.isIOS || PlatformHelper.isMacOS) {
-        final result = await _channel.invokeMethod<bool>('isScreenBeingCaptured');
+        final result =
+            await _channel.invokeMethod<bool>('isScreenBeingCaptured');
         return result ?? false;
       }
     } catch (e) {
@@ -129,7 +131,8 @@ class SecureContent extends StatefulWidget {
   State<SecureContent> createState() => _SecureContentState();
 }
 
-class _SecureContentState extends State<SecureContent> with WidgetsBindingObserver {
+class _SecureContentState extends State<SecureContent>
+    with WidgetsBindingObserver {
   bool _isRecording = false;
 
   @override

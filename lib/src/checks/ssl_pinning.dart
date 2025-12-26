@@ -3,7 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:crypto/crypto.dart';
 
 // Conditional imports for platform-specific functionality
-import 'ssl_pinning_io.dart' if (dart.library.html) 'ssl_pinning_stub.dart' as impl;
+import 'ssl_pinning_io.dart' if (dart.library.html) 'ssl_pinning_stub.dart'
+    as impl;
 
 /// SSL Certificate Pinning
 class SslPinning {

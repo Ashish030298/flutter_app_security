@@ -3,7 +3,8 @@ import '../security_result.dart';
 import '../platform_helper.dart';
 
 // Conditional imports for platform-specific checks
-import 'debug_detection_io.dart' if (dart.library.html) 'debug_detection_stub.dart' as impl;
+import 'debug_detection_io.dart'
+    if (dart.library.html) 'debug_detection_stub.dart' as impl;
 
 /// Debug mode and debugger attachment detection
 class DebugDetection {

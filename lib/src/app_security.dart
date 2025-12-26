@@ -82,14 +82,17 @@ class AppSecurity {
     }
 
     // SSL Pinning works on all non-web platforms
-    if (!kIsWeb && _config.enableSslPinning && _config.certificatePins.isNotEmpty) {
+    if (!kIsWeb &&
+        _config.enableSslPinning &&
+        _config.certificatePins.isNotEmpty) {
       await SslPinning.instance.initialize(
         certificatePins: _config.certificatePins,
       );
     }
 
     _isInitialized = true;
-    debugPrint('[AppSecurity] Initialized on ${PlatformHelper.platformName} with config: ${_config.toJson()}');
+    debugPrint(
+        '[AppSecurity] Initialized on ${PlatformHelper.platformName} with config: ${_config.toJson()}');
   }
 
   /// Run all configured security checks
@@ -97,7 +100,8 @@ class AppSecurity {
   /// Returns a [SecurityCheckResult] with the results of all checks.
   Future<SecurityCheckResult> runSecurityChecks() async {
     if (!_isInitialized) {
-      debugPrint('[AppSecurity] Warning: Not initialized, returning secure result');
+      debugPrint(
+          '[AppSecurity] Warning: Not initialized, returning secure result');
       return SecurityCheckResult.secure();
     }
 
@@ -217,7 +221,8 @@ class AppSecurity {
         details[SecurityThreat.tamperedApp] = tamperResult.reason;
       }
 
-      final hookResult = await TamperingDetection.instance.detectHookingFrameworks();
+      final hookResult =
+          await TamperingDetection.instance.detectHookingFrameworks();
       if (!hookResult.passed) {
         threats.add(SecurityThreat.hookingFramework);
         details[SecurityThreat.hookingFramework] = hookResult.reason;
@@ -295,7 +300,8 @@ class AppSecurity {
     _periodicCheckTimer = Timer.periodic(interval, (_) async {
       await runSecurityChecks();
     });
-    debugPrint('[AppSecurity] Started periodic checks every ${interval.inMinutes} minutes');
+    debugPrint(
+        '[AppSecurity] Started periodic checks every ${interval.inMinutes} minutes');
   }
 
   /// Stop periodic security checks
@@ -312,7 +318,8 @@ class AppSecurity {
       'platform': PlatformHelper.platformName,
       'lastCheckTime': _lastCheckResult?.checkTime.toIso8601String(),
       'isSecure': isSecure,
-      'detectedThreats': _lastCheckResult?.detectedThreats.map((t) => t.name).toList() ?? [],
+      'detectedThreats':
+          _lastCheckResult?.detectedThreats.map((t) => t.name).toList() ?? [],
       'config': _config.toJson(),
     };
 
@@ -367,7 +374,10 @@ class AppSecurity {
       }
     } catch (e) {
       debugPrint('[AppSecurity] Failed to get device info: $e');
-      info['device'] = {'platform': PlatformHelper.platformName, 'error': e.toString()};
+      info['device'] = {
+        'platform': PlatformHelper.platformName,
+        'error': e.toString()
+      };
     }
 
     return info;
@@ -508,11 +518,13 @@ class SecurityBlockedScreen extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.warning, color: Colors.orange, size: 20),
+                            const Icon(Icons.warning,
+                                color: Colors.orange, size: 20),
                             const SizedBox(width: 8),
                             Flexible(
                               child: Text(
-                                SecurityCheckResult.getThreatDescription(threat),
+                                SecurityCheckResult.getThreatDescription(
+                                    threat),
                                 style: const TextStyle(fontSize: 14),
                               ),
                             ),

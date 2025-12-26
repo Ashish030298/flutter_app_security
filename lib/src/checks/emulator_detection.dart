@@ -4,7 +4,8 @@ import '../security_result.dart';
 import '../platform_helper.dart';
 
 // Conditional imports for platform-specific checks
-import 'emulator_detection_io.dart' if (dart.library.html) 'emulator_detection_stub.dart' as impl;
+import 'emulator_detection_io.dart'
+    if (dart.library.html) 'emulator_detection_stub.dart' as impl;
 
 /// Emulator and Simulator detection for Android and iOS
 class EmulatorDetection {
@@ -16,7 +17,6 @@ class EmulatorDetection {
   EmulatorDetection._();
 
   final DeviceInfoPlugin _deviceInfo = DeviceInfoPlugin();
-  bool _isInitialized = false;
 
   /// Known emulator indicators
   static const List<String> _emulatorModels = [
@@ -45,7 +45,6 @@ class EmulatorDetection {
 
   /// Initialize the emulator detection module
   Future<void> initialize() async {
-    _isInitialized = true;
     debugPrint('[EmulatorDetection] Initialized');
   }
 

@@ -5,21 +5,23 @@ import '../security_result.dart';
 import '../platform_helper.dart';
 
 // Conditional imports for platform-specific checks
-import 'tampering_detection_io.dart' if (dart.library.html) 'tampering_detection_stub.dart' as impl;
+import 'tampering_detection_io.dart'
+    if (dart.library.html) 'tampering_detection_stub.dart' as impl;
 
 /// App tampering and integrity detection
 class TamperingDetection {
   static TamperingDetection? _instance;
 
   /// Get the singleton instance
-  static TamperingDetection get instance => _instance ??= TamperingDetection._();
+  static TamperingDetection get instance =>
+      _instance ??= TamperingDetection._();
 
   TamperingDetection._();
 
-  static const MethodChannel _channel = MethodChannel('flutter_app_security/tampering');
+  static const MethodChannel _channel =
+      MethodChannel('flutter_app_security/tampering');
 
   List<String> _allowedSignatures = [];
-  bool _isInitialized = false;
 
   /// Known hooking framework indicators
   static const List<String> _hookingPackages = [
@@ -33,7 +35,6 @@ class TamperingDetection {
   /// Initialize with allowed signatures
   Future<void> initialize({List<String> allowedSignatures = const []}) async {
     _allowedSignatures = allowedSignatures;
-    _isInitialized = true;
     debugPrint('[TamperingDetection] Initialized');
   }
 
@@ -58,7 +59,8 @@ class TamperingDetection {
 
         // Check debug certificate
         try {
-          final isDebug = await _channel.invokeMethod<bool>('isDebugCertificate');
+          final isDebug =
+              await _channel.invokeMethod<bool>('isDebugCertificate');
           if (isDebug == true) {
             indicators.add('Debug certificate detected');
           }
@@ -66,7 +68,8 @@ class TamperingDetection {
 
         // Check installer
         try {
-          final installer = await _channel.invokeMethod<String>('getInstallerPackage');
+          final installer =
+              await _channel.invokeMethod<String>('getInstallerPackage');
           final legitInstallers = [
             'com.android.vending',
             'com.google.android.packageinstaller',
@@ -79,7 +82,8 @@ class TamperingDetection {
       } else if (PlatformHelper.isIOS) {
         // Check code signature
         try {
-          final valid = await _channel.invokeMethod<bool>('verifyCodeSignature');
+          final valid =
+              await _channel.invokeMethod<bool>('verifyCodeSignature');
           if (valid == false) {
             indicators.add('Code signature invalid');
           }
@@ -174,7 +178,10 @@ class TamperingDetection {
     } catch (_) {}
 
     // Check packages
-    for (final pkg in ['de.robv.android.xposed.installer', 'org.lsposed.manager']) {
+    for (final pkg in [
+      'de.robv.android.xposed.installer',
+      'org.lsposed.manager'
+    ]) {
       if (await _isPackageInstalled(pkg)) {
         return true;
       }

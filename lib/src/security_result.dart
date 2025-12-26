@@ -119,7 +119,8 @@ class CheckResult {
   factory CheckResult.pass() => CheckResult(passed: true);
 
   /// Check failed with a reason
-  factory CheckResult.fail(String reason, {List<String> indicators = const []}) {
+  factory CheckResult.fail(String reason,
+      {List<String> indicators = const []}) {
     return CheckResult(
       passed: false,
       reason: reason,

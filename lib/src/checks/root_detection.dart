@@ -4,7 +4,8 @@ import '../security_result.dart';
 import '../platform_helper.dart';
 
 // Conditional imports for file/socket operations
-import 'root_detection_io.dart' if (dart.library.html) 'root_detection_stub.dart' as impl;
+import 'root_detection_io.dart'
+    if (dart.library.html) 'root_detection_stub.dart' as impl;
 
 /// Root and Jailbreak detection for Android and iOS
 class RootDetection {
@@ -15,13 +16,11 @@ class RootDetection {
 
   RootDetection._();
 
-  static const MethodChannel _channel = MethodChannel('flutter_app_security/root');
-
-  bool _isInitialized = false;
+  static const MethodChannel _channel =
+      MethodChannel('flutter_app_security/root');
 
   /// Initialize the root detection module
   Future<void> initialize() async {
-    _isInitialized = true;
     debugPrint('[RootDetection] Initialized');
   }
 

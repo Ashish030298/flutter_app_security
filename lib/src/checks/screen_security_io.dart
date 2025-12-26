@@ -22,5 +22,8 @@ bool isWindowsPlatform() {
 
 /// Check if current platform supports screen protection (IO implementation)
 bool supportsScreenProtection() {
-  return Platform.isAndroid || Platform.isIOS || Platform.isMacOS || Platform.isWindows;
+  return Platform.isAndroid ||
+      Platform.isIOS ||
+      Platform.isMacOS ||
+      Platform.isWindows;
 }
